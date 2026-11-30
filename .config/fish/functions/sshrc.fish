@@ -22,7 +22,7 @@ function sshrc
     # Init commands: install prompt, check if dotfiles already present and get remote user
     set commands "\
       exec 2>/dev/null
-      if [[ ! -d .patatetoy || $sshrc_update == \"0\" ]]; then
+      if [[ ! -d .patatetoy || $sshrc_update == \"1\" ]]; then
         mkdir -p .patatetoy
         curl -s https://raw.githubusercontent.com/loliee/prompt-patatetoy/refs/heads/master/patatetoy_common.sh \
             -o ~/.patatetoy/patatetoy_common.sh
