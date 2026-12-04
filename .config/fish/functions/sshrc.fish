@@ -21,7 +21,8 @@ function sshrc
 
     # Init commands: install prompt, check if dotfiles already present and get remote user
     set commands "\
-      if [[ ! -d .patatetoy || $sshrc_update == \"0\" ]]; then
+      exec 2>/dev/null
+      if [[ ! -d .patatetoy || $sshrc_update == \"1\" ]]; then
         mkdir -p .patatetoy
         curl -s https://raw.githubusercontent.com/loliee/prompt-patatetoy/refs/heads/master/patatetoy_common.sh \
             -o ~/.patatetoy/patatetoy_common.sh
@@ -51,5 +52,6 @@ function sshrc
         popd &>/dev/null
     end
 
-    ssh -qt $filtered_args "tmux new-session -A -s main &>/dev/null || bash"
+    # Interactive, so that .bashrc exports THEME_COLOR before tmux reads .tmux.conf
+    ssh -qt $filtered_args "bash -ic 'tmux new-session -A -s main' &>/dev/null || bash"
 end
