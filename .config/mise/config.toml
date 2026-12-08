@@ -32,7 +32,7 @@ use_versions_host_track = false
 "npm:prettier" = "3.10.1"
 # libzip 3.2.2 was published by hand without provenance, same files as 3.2.1 (yarnpkg/berry#7182)
 # re2's install script fetches its binary and checks it against the artifactHashes of its package.json
-"npm:renovate" = { version = "45.6.3", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"], allow_builds = ["re2"] }
+"npm:renovate" = { version = "45.6.6", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"], allow_builds = ["re2"] }
 "npm:vscode-langservers-extracted" = "4.10.0"
 "npm:yaml-language-server" = "2.0.0"
 # Python pinned as below: without it each project's python needs its own install of these tools
