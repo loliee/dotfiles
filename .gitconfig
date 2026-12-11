@@ -144,7 +144,7 @@
 			return 1; \
 	fi; \
 	}; f"
-	rmb = "!f() { git branch --merged main | grep -v main | xargs -n 1 git branch -d; }; f"
+	rmb = "!fish -c 'git-rmb $argv' --"
 	rmbo = "!f() { git branch -r --merged main | grep -v main | sed s,origin/,, | xargs -n 1 git pod; }; f"
 	rr = reset HEAD^
 	rs = rebase --skip
