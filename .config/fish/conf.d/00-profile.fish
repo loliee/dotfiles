@@ -17,7 +17,9 @@ test (ulimit -S -n) -lt 10240 2>/dev/null; and ulimit -S -n 10240
 set -x XDG_CONFIG_HOME (set -q XDG_CONFIG_HOME; and echo $XDG_CONFIG_HOME; or echo $HOME/.config)
 set -x XDG_DATA_HOME (set -q XDG_DATA_HOME; and echo $XDG_DATA_HOME; or echo $HOME/.local/share)
 
-set -x SSH_AUTH_SOCK "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+set -x SSH_AUTH_SOCK (gpgconf --list-dirs agent-ssh-socket)
+# ssh does not start gpg-agent on its own
+gpgconf --launch gpg-agent
 set -x TERMINAL_MULTIPLEXER tmux
 
 # Locale
