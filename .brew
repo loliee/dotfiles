@@ -117,6 +117,8 @@ brew install ${1+"$@"} \
   wget \
   wireguard-tools \
   xz \
+  ykman \
+  yubico-authenticator \
   zoxide
 
 mkdir -p ~/.docker/cli-plugins
