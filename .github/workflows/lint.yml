@@ -30,7 +30,7 @@ jobs:
           sudo add-apt-repository -y ppa:fish-shell/release-4
           sudo apt-get update && sudo apt-get install -y fish luarocks
           sudo luarocks install luacheck 1.2.0-1
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
           version: 2026.11.14
       - name: Run prek
