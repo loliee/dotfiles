@@ -52,6 +52,10 @@ rm "${preferences_plist}"
 # Require the password as soon as the screensaver starts or the display sleeps
 sysadminctl -screenLock immediate -password -
 
+# Start the screensaver when the smart card is removed, both values as System Settings writes them (macOS 27.3)
+defaults write com.apple.screensaver tokenRemovalAction -int 1
+defaults -currentHost write com.apple.screensaver tokenRemovalAction -int 1
+
 # Expose hidden files and Library folder in Finder
 defaults write com.apple.finder AppleShowAllFiles -bool true
 chflags nohidden ~/Library
