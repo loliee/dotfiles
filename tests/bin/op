@@ -12,6 +12,7 @@ main() {
   printenv OP_ACCOUNT >>"${OPX_TEST_DIR}/op.account" || true
   case "${1-} ${2-}" in
     "whoami "*) return 0 ;;
+    "read -f") cp "${OPX_TEST_DIR}/op/attachment" "${@: -1}" ;;
     "read "*)
       [[ -f ${OPX_TEST_DIR}/op/read ]] || return 1
       cat "${OPX_TEST_DIR}/op/read"

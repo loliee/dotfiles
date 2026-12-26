@@ -424,6 +424,20 @@ document() {
   [ ! -f "$OPX_TEST_DIR/op.log" ]
 }
 
+@test "fetch_one_secret saves an attached file as it is" {
+  head -c 700 /dev/urandom >"$OPX_TEST_DIR/op/attachment"
+  config <<-EOF
+		secrets:
+		  - reference: op://Private/FOO bar/foo.key.gpg
+		    dest: $OPX_TEST_DIR/foo.key.gpg
+	EOF
+  run opx "__opx_fetch_one_secret 0 $OPX_TEST_DIR/config.yml"
+  [ "$status" -eq 0 ]
+  grep -q "^op read -f op://Private/FOO bar/foo.key.gpg -o $OPX_TEST_DIR/foo.key.gpg$" "$OPX_TEST_DIR/op.log"
+  cmp "$OPX_TEST_DIR/op/attachment" "$OPX_TEST_DIR/foo.key.gpg"
+  [ "$(stat -c %a "$OPX_TEST_DIR/foo.key.gpg" 2>/dev/null || stat -f %Lp "$OPX_TEST_DIR/foo.key.gpg")" = "600" ]
+}
+
 @test "fetch_one_secret refuses a reference with forbidden characters" {
   config <<-EOF
 		secrets:
