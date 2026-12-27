@@ -1,0 +1,28 @@
+#!/bin/bash
+#
+# Stop every wg-quick tunnel once no YubiKey is plugged in. local.yubikey-net-down.plist runs it every 10 s.
+
+# /bin/bash and a system PATH, as in .opx-net-down: root runs only root-owned code
+set -euo pipefail
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+
+# Not ioreg | grep -q: grep stops at the first match, and pipefail would then report a plugged key as missing
+yubikey_plugged() {
+  [[ $(ioreg -p IOUSB -w0) == *YubiKey* ]]
+}
+
+main() {
+  compgen -G '/var/run/wireguard/*.name' >/dev/null || return 0
+  if yubikey_plugged; then
+    return 0
+  fi
+  # A second look: a key swapped for the other one, or USB coming back after sleep, must not stop the tunnels
+  sleep 5
+  if yubikey_plugged; then
+    return 0
+  fi
+  echo "$(date '+%F %T') no YubiKey, stopping every tunnel"
+  /usr/local/bin/opx-net-down
+}
+
+main "$@"

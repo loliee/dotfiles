@@ -48,6 +48,7 @@ stow: ## Stow dotfiles
 		--ignore='.macos_hardening' \
 		--ignore='^\.coredns$$' \
 		--ignore='^\.opx-net-down$$' \
+		--ignore='^\.yubikey-net-down$$' \
 		--ignore='.pre-commit-config.yaml' \
 		--ignore='.ssh' \
 		--ignore='LICENCE' \
@@ -126,3 +127,17 @@ macos-setup: ## Run macos script
 
 macos-setup-hardening: ## Run macos_hardening script
 	@bash -x ./.macos_hardening
+
+# Not in .brew: on a Mac where the tunnels go up without a YubiKey, it would stop them within 15 s
+yubikey-net-down-install: ## Stop the wg-quick tunnels when the YubiKey is unplugged, on this Mac only
+	sudo install -d -o root -g wheel -m 0755 /usr/local/libexec
+	sudo install -o root -g wheel -m 0755 .yubikey-net-down/yubikey-net-down /usr/local/libexec/yubikey-net-down
+	sudo install -o root -g wheel -m 0644 .yubikey-net-down/local.yubikey-net-down.plist /Library/LaunchDaemons/local.yubikey-net-down.plist
+# bootstrap refuses a job already loaded, and bootout can return before launchd has removed it
+	! sudo launchctl bootout system/local.yubikey-net-down 2>/dev/null \
+		|| while sudo launchctl print system/local.yubikey-net-down &>/dev/null; do sleep 0.1; done
+	sudo launchctl bootstrap system /Library/LaunchDaemons/local.yubikey-net-down.plist
+
+yubikey-net-down-uninstall: ## Leave the wg-quick tunnels up when the YubiKey is unplugged
+	sudo launchctl bootout system/local.yubikey-net-down
+	sudo rm /Library/LaunchDaemons/local.yubikey-net-down.plist /usr/local/libexec/yubikey-net-down
