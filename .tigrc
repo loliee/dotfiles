@@ -25,6 +25,14 @@ bind diff e edit
 bind main R !git ri %(commit)
 bind diff R !git ri %(commit)
 
+# Rebase unsigned
+bind main U !git riu %(commit)
+bind diff U !git riu %(commit)
+
+# Sign the unsigned commits
+bind main S !git rsign
+bind diff S !git rsign
+
 # Fixup
 bind main F !git cf %(commit)
 bind diff F !git cf %(commit)
