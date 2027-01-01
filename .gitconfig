@@ -144,10 +144,20 @@
 			return 1; \
 	fi; \
 	}; f"
+	riu = "!git -c commit.gpgsign=false ri"
 	rmb = "!f() { git branch --merged main | grep -v main | xargs -n 1 git branch -d; }; f"
 	rmbo = "!f() { git branch -r --merged main | grep -v main | sed s,origin/,, | xargs -n 1 git pod; }; f"
 	rr = reset HEAD^
 	rs = rebase --skip
+	rsign = "!f() { \
+	first=$(git log --topo-order --format='%G? %H' \"${1:-main}..\" | awk '$1 == \"N\" { sha = $2 } END { print sha }'); \
+	if [ -n \"$first\" ]; then \
+			git rebase --force-rebase \"$first^\"; \
+	else \
+			echo >&2 \"git rsign: no unsigned commit since ${1:-main}\"; \
+			return 1; \
+	fi; \
+	}; f"
 	rso = remote set-url origin
 	ru = remote update
 	sa = submodule add
